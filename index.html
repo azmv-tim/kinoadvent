@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Киноадвент 2026</title>
+<meta name="description" content="Наш новогодний киноадвент: каждый вечер с 7 по 31 декабря — фильм или мультфильм.">
+<meta name="theme-color" content="#7a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Киноадвент">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Forum&display=swap" rel="stylesheet">
+<style>
+  /* ===== base = phone; larger screens are layered on with min-width ===== */
+  :root{
+    --red:#a3111a; --red-deep:#6e070c; --red-dark:#4a0407; --red-ink:#5a0609;
+    --gold:#f5d68c; --white:#fff; --paper:#fffaf0;
+    --script:"Great Vibes",cursive; --serif:"Forum",Georgia,serif;
+    --gutter:16px; --gap:10px; --cols:3;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100dvh;color:var(--white);font-family:var(--serif);font-size:17px;line-height:1.45;
+    background:radial-gradient(ellipse 120% 80% at 50% 35%,#b0141d 0%,var(--red) 35%,var(--red-deep) 100%) fixed,var(--red-deep);
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit}
+  #sparkle{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+  /* fir branches from the postcard, page top and bottom */
+  .branches-top,.branches-bottom{position:relative;z-index:1;pointer-events:none;height:120px;
+    background:url(img/bg.jpg) repeat-x;background-size:auto 600px}
+  .branches-top{background-position:center top;margin-bottom:-44px;
+    -webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+  .branches-bottom{background-position:center bottom;margin-top:-20px;height:calc(110px + var(--safe-b));
+    -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+
+  .wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 var(--gutter)}
+
+  /* header */
+  header{text-align:center;padding-top:34px}
+  .kicker{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--script);font-weight:400;font-size:62px;line-height:1;margin:4px 0 0;text-shadow:0 2px 18px rgba(60,0,0,.45)}
+  .sub{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 0}
+
+  /* today hero — the first thing on the phone */
+  .hero{position:relative;margin:20px auto 0;max-width:460px;border-radius:16px;overflow:hidden;text-align:center;
+        background:url(img/bg.jpg) center top/100% auto no-repeat,var(--red);
+        box-shadow:0 14px 34px rgba(40,0,0,.5),inset 0 0 0 1px rgba(245,214,140,.35);padding:64px 20px 22px}
+  .hero .h-lbl{font-family:var(--script);font-size:38px;line-height:1}
+  .hero .h-num{font-size:64px;line-height:1;color:var(--gold);margin-top:2px}
+  .hero .h-cap{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+  .hero .h-film{font-size:18px;color:var(--gold);margin-top:8px}
+  .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:999px;
+       background:var(--gold);color:var(--red-ink);font-size:18px;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 16px rgba(40,0,0,.35)}
+  .cta:active{transform:scale(.98)}
+  .progress{margin:18px auto 0;max-width:460px;display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.06em;color:rgba(255,255,255,.8)}
+  .progress .bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s}
+
+  /* calendar grid */
+  .section-title{font-family:var(--script);font-weight:400;font-size:44px;line-height:1.1;text-align:center;margin:34px 0 0}
+  .caps{display:block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--gap);margin-top:16px}
+  .door{position:relative;aspect-ratio:152/220;perspective:900px;border:0;padding:0;background:none;cursor:pointer;
+        -webkit-tap-highlight-color:transparent;border-radius:8px;touch-action:manipulation}
+  .door:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .door.finale{grid-column:1/-1;aspect-ratio:856/412}
+  .inside{position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 60% 40%,#7c0a10,var(--red-dark));
+          box-shadow:inset 0 0 0 1px rgba(245,214,140,.35),inset 0 8px 18px rgba(0,0,0,.5);
+          display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 6px 8px 26%;text-align:center;overflow:hidden}
+  .finale .inside{padding-left:18%}
+  .inside .lbl{font-family:var(--script);font-size:24px;line-height:1}
+  .inside .ttl{font-size:12px;line-height:1.15;color:var(--gold);text-transform:uppercase;letter-spacing:.03em;
+               display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .inside .star{color:var(--gold);font-size:14px}
+  .front{position:absolute;inset:0;border-radius:8px;transform-origin:left center;overflow:hidden;z-index:2;
+         background:var(--red) url(img/bg-small.jpg) center/cover;
+         display:flex;flex-direction:column;align-items:center;justify-content:center;
+         box-shadow:0 6px 16px rgba(40,0,0,.45);transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+  .finale .front{background:url(img/bg.jpg) center top/100% auto no-repeat,var(--red);justify-content:flex-end;padding-bottom:7%}
+  .front .lbl{font-family:var(--script);font-size:22px;line-height:1;margin-top:-4%}
+  .front .num{font-size:50px;line-height:1;color:var(--gold);margin-top:2px}
+  .finale .front .lbl{font-size:38px}
+  .finale .front .num{font-size:60px}
+  .front .lock{position:absolute;bottom:21%;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .finale .front .lock{display:none}
+  .door.open .front{transform:rotateY(-76deg);box-shadow:-10px 6px 18px rgba(30,0,0,.55)}
+  .door.locked .front{filter:brightness(.8) saturate(.9)}
+  .door.today .front{animation:glow 2.2s infinite ease-in-out}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 14px 2px rgba(245,214,140,.5)}50%{box-shadow:0 0 0 2px var(--gold),0 0 28px 8px rgba(245,214,140,.85)}}
+  .door.shake .front{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-1deg)}75%{transform:translateX(4px) rotate(1deg)}}
+
+  /* info sections */
+  .panel{margin-top:30px;border:1px solid rgba(245,214,140,.4);border-radius:14px;background:rgba(74,4,7,.35)}
+  .panel summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 18px;cursor:pointer;list-style:none}
+  .panel summary::-webkit-details-marker{display:none}
+  .panel summary .t{font-family:var(--script);font-size:32px;line-height:1.1}
+  .panel summary .chev{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(245,214,140,.6);color:var(--gold);
+                       display:grid;place-items:center;font-size:18px;transition:transform .25s}
+  .panel[open] summary .chev{transform:rotate(45deg)}
+  .panel .inner{padding:0 18px 16px}
+  ul.rules{list-style:none;margin:0;padding:0}
+  ul.rules li{padding:10px 0;border-top:1px solid rgba(245,214,140,.22)}
+  .backups{display:grid;gap:10px}
+  .bk{border-top:1px solid rgba(245,214,140,.22);padding:10px 0 2px}
+  .bk b{display:block;font-weight:400;font-size:19px;color:var(--gold)}
+  .bk span{font-size:15px;color:rgba(255,255,255,.8)}
+  .bk.used{opacity:.45}
+  .bk.used span::after{content:" · уже в программе"}
+  footer{position:relative;z-index:2;text-align:center;margin-top:30px}
+  footer .bye{font-family:var(--script);font-size:42px;margin:0}
+  .linkbtn{background:none;border:0;color:rgba(255,255,255,.65);text-decoration:underline;cursor:pointer;font-size:14px;padding:12px}
+
+  /* day sheet: bottom sheet on the phone */
+  dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border-radius:20px 20px 0 0;
+         background:var(--red);color:var(--white);box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(30,0,2,.72);backdrop-filter:blur(3px)}
+  dialog[open]{animation:sheet .38s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+  .card{position:relative;background:radial-gradient(ellipse at 50% 45%,#b0141d,var(--red) 50%,#8a0c13)}
+  .card::before,.card::after{content:"";display:block;width:100%;background:url(img/bg.jpg) no-repeat;background-size:100% auto;pointer-events:none}
+  .card::before{aspect-ratio:1/.27;background-position:center top;margin-bottom:-12%;
+                -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  .card::after{aspect-ratio:1/.24;background-position:center bottom;margin-top:-4%;margin-bottom:var(--safe-b);
+               -webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+  .grabber{position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.55);z-index:3}
+  .m-head{position:relative;z-index:1;text-align:center;padding:4% 56px 0}
+  .m-head h3{font-family:var(--script);font-weight:400;font-size:48px;line-height:1.05;margin:0}
+  .m-head .part{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-top:4px}
+  .m-close{position:absolute;top:14px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,214,140,.6);
+           background:rgba(74,4,7,.6);color:var(--gold);font-size:24px;line-height:1;cursor:pointer}
+  .m-body{position:relative;z-index:1;padding:14px var(--gutter) 0}
+  .m-hint{text-align:center;color:var(--gold);font-size:16px;margin:0 0 14px}
+  .opt{background:var(--paper);color:var(--red-ink);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,0,0,.3)}
+  .opt.chosen{box-shadow:0 0 0 3px var(--gold),0 6px 18px rgba(40,0,0,.3)}
+  .opt.dim{opacity:.6}
+  .opt-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .opt-title{font-size:21px;line-height:1.2}
+  .opt-meta{font-size:15px;color:#8a4a45;margin-top:3px}
+  .badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+  .badge{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap;border:1px solid currentColor}
+  .b-new{color:var(--red)} .b-carry{color:#2f6b45} .b-backup{color:#7a5a12} .b-short{color:#a46a00}
+  .opt-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .btn{min-height:48px;border:0;border-radius:999px;padding:10px 18px;font-size:17px;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+  .btn-pick{background:var(--red);color:var(--white)}
+  .btn-ghost{background:transparent;color:#8a4a45;border:1px solid #e2c9b8}
+  .m-foot{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center;padding-top:4px}
+  .m-foot .btn-ghost{color:var(--gold);border-color:rgba(245,214,140,.6)}
+  .done-note{color:var(--gold);font-size:17px}
+  .toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,40px);opacity:0;background:var(--red-dark);
+         border:1px solid var(--gold);padding:12px 20px;border-radius:999px;z-index:20;transition:.3s;font-size:16px;
+         width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (hover:hover){
+    .btn-pick:hover{background:#c0161f} .btn-ghost:hover{background:#f6eadc}
+    .m-foot .btn-ghost:hover{background:rgba(74,4,7,.4)} .cta:hover{filter:brightness(1.05)}
+  }
+
+  /* ===== tablet ===== */
+  @media (min-width:600px){
+    :root{--gutter:24px;--gap:14px;--cols:4}
+    .branches-top,.branches-bottom{height:180px;background-size:auto 900px}
+    .branches-top{margin-bottom:-60px}
+    h1{font-size:96px} .sub{font-size:19px} .kicker{font-size:14px}
+    .front .lbl{font-size:26px} .front .num{font-size:64px}
+    .finale .front .lbl{font-size:52px} .finale .front .num{font-size:84px}
+    .inside .lbl{font-size:30px} .inside .ttl{font-size:14px}
+    .section-title{font-size:54px}
+    .backups{grid-template-columns:1fr 1fr;column-gap:24px}
+    dialog{margin:auto;width:min(500px,calc(100vw - 48px));max-height:calc(100dvh - 48px);border-radius:14px}
+    dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+    @keyframes pop{from{transform:translateY(16px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+    .grabber{display:none}
+    .card::after{margin-bottom:0}
+    .opt-actions,.m-foot{flex-direction:row;flex-wrap:wrap;justify-content:center}
+    .opt-actions{justify-content:flex-start}
+    .m-foot{align-items:center}
+  }
+  /* ===== desktop ===== */
+  @media (min-width:960px){
+    :root{--cols:6;--gap:16px}
+    .branches-top,.branches-bottom{height:230px;background-size:auto 1150px}
+    .branches-top{margin-bottom:-80px}
+    h1{font-size:120px}
+    .hero{max-width:520px}
+    .front .num{font-size:70px}
+    .door.finale{aspect-ratio:auto;height:260px}
+    .finale .front{background-size:100% auto;background-position:center 0}
+    .info{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    .backups{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .front,.door.today .front,dialog[open]{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<canvas id="sparkle" aria-hidden="true"></canvas>
+<div class="branches-top" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="kicker">7 — 31 декабря</div>
+    <h1>Киноадвент</h1>
+    <p class="sub">новогодние фильмы и мультфильмы</p>
+  </header>
+
+  <div class="hero" id="hero"></div>
+  <div class="progress"><span class="bar"><i id="bar"></i></span><span id="progressLabel"></span></div>
+
+  <h2 class="section-title" id="cal">Все окошки</h2>
+  <span class="caps" id="calCaps">по одному на вечер</span>
+  <div class="grid" id="grid"></div>
+
+  <div class="info">
+    <details class="panel">
+      <summary><span class="t">Как это работает</span><span class="chev">+</span></summary>
+      <div class="inner">
+        <ul class="rules">
+          <li>Окошко открывается в свой день. Каждый вечер выбираем из двух вариантов.</li>
+          <li>Фильм, который не выбрали, переходит на завтра и встречается с новым вариантом дня. Если он больше не хочется — меняем на запасной.</li>
+          <li>Вечер занят — ничего не пропадает: оба варианта ждут следующего вечера.</li>
+          <li>В будни, если нет сил на длинный фильм, берём что покороче — время указано у каждого фильма.</li>
+          <li>Отметки хранятся в этом браузере. Открывайте календарь с одного устройства, чтобы всё совпадало.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="panel">
+      <summary><span class="t">Запасные</span><span class="chev">+</span></summary>
+      <div class="inner"><div class="backups" id="backups"></div></div>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <p class="bye">С наступающим!</p>
+  <button class="linkbtn" id="reset" type="button">Сбросить все отметки</button>
+</footer>
+<div class="branches-bottom" aria-hidden="true"></div>
+
+<dialog id="dlg" aria-labelledby="mTitle">
+  <div class="card">
+    <span class="grabber" aria-hidden="true"></span>
+    <button class="m-close" id="mClose" type="button" aria-label="Закрыть">×</button>
+    <div class="m-head">
+      <h3 id="mTitle"></h3>
+      <div class="part" id="mPart"></div>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const YEAR = 2026;
+  const FILMS = {
+    frozen:{t:"Холодное сердце",y:2013,c:1,m:102},
+    home:{t:"Один дома",y:1990,m:103},
+    frozen2:{t:"Холодное сердце 2",y:2019,c:1,m:103},
+    mickey99:{t:"Микки: Однажды под Рождество",y:1999,c:1,m:66},
+    miami:{t:"Замёрзшая из Майами",y:2009,m:97},
+    charlie:{t:"Чарли и шоколадная фабрика",y:2005,m:115},
+    sleeping:{t:"Пока ты спал",y:1995,m:103},
+    dickens:{t:"Необыкновенная история на Рождество",y:2017,m:104},
+    aroma:{t:"Неуловимый аромат любви",y:2021,m:104},
+    mickeySaves:{t:"Микки спасает Рождество",y:2022,c:1,m:23},
+    forTwo:{t:"Рождество на двоих",y:2019,m:103},
+    alone:{t:"Абсолютно одинокий"},
+    holiday:{t:"Отпуск по обмену",y:2006,m:136},
+    love:{t:"Реальная любовь",y:2003,m:135},
+    familyMan:{t:"Семьянин",y:2000,m:125},
+    mickey04:{t:"Микки: И снова под Рождество",y:2004,c:1,m:68},
+    spirited:{t:"В духе Рождества",y:2022,m:127},
+    boy:{t:"Мальчик по имени Рождество",y:2021,m:106},
+    klaus:{t:"Клаус",y:2019,c:1,m:96},
+    guardians:{t:"Хранители снов",y:2012,c:1,m:97},
+    chron1:{t:"Рождественские хроники",y:2018,m:104},
+    chron2:{t:"Рождественские хроники 2",y:2020,m:112},
+    mickeyMany:{t:"Микки и очень много Рождеств",y:2024,c:1,m:45,approx:1},
+    polar:{t:"Полярный экспресс",y:2004,c:1,m:100},
+    arthur:{t:"Секретная служба Санта-Клауса",y:2011,c:1,m:97},
+    carol:{t:"Рождественская история Микки",y:1983,c:1,m:26},
+    bk1:{t:"A Dog's Perfect Christmas",note:"Netflix, семейный и тёплый",bk:1},
+    bk2:{t:"Guarding Stars",note:"Netflix, ромком с Лейтон Мистер и Джаредом Падалеки",bk:1},
+    bk3:{t:"All for Christmas",note:"Netflix, рождественский ромком",bk:1},
+    bk4:{t:"Clashing Through the Snow",note:"Prime Video, два книжных редактора-конкурента",bk:1}
+  };
+  const BACKUPS = ["bk1","bk2","bk3","bk4"];
+  const SCHEDULE = {
+    7:["frozen","home"],8:["frozen2"],9:["mickey99"],10:["miami"],11:["charlie"],12:["sleeping"],13:["dickens"],
+    14:["aroma"],15:["mickeySaves"],16:["forTwo"],17:["alone"],18:["holiday"],19:["love"],20:["familyMan"],
+    21:["mickey04"],22:["spirited"],23:["boy"],
+    24:["klaus"],25:["guardians"],26:["chron1"],27:["chron2"],28:["mickeyMany"],29:["polar"],30:["arthur"],31:["carol"]
+  };
+  const DAYS = Object.keys(SCHEDULE).map(Number);
+  const FIRST = 7, LAST = 31;
+  const SOURCE = {}; DAYS.forEach(d => SCHEDULE[d].forEach(id => SOURCE[id] = d));
+  const PART = d => d <= 13 ? ["Часть 1","Уютная зима"] : d <= 23 ? ["Часть 2","Зима и романтика"] : ["Часть 3","Самое новогоднее"];
+  const WD_SHORT = ["вс","пн","вт","ср","чт","пт","сб"];
+  const WD_FULL = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
+  const wd = d => new Date(YEAR,11,d).getDay();
+  const isWeekday = d => { const w = wd(d); return w >= 1 && w <= 5; };
+  // fixed shuffled layout, like a real calendar
+  const ORDER = [12,24,7,19,15,9, 28,21,11,30,17,8, 26,13,22,14,10,25, 18,27,16,20,29,23, 31];
+
+  const PREVIEW = /[?&]all=1/.test(location.search);
+  const KEY = "kinoadvent-" + YEAR;
+  let st = load();
+  function load(){
+    try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.choice) return s; }catch(e){}
+    return {choice:{}, drops:{}, opened:{}};
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+
+  const now = () => new Date();
+  const unlocked = d => PREVIEW || now() >= new Date(YEAR,11,d);
+  function todayNum(){
+    const n = now();
+    if(n.getFullYear() !== YEAR || n.getMonth() !== 11) return null;
+    const d = n.getDate(); return (d >= FIRST && d <= LAST) ? d : null;
+  }
+
+  // what is on the table for day N (before N's own choice)
+  function options(N){
+    let pend = [];
+    for(let k = FIRST; k <= N; k++){
+      SCHEDULE[k].forEach(id => pend.push(id));
+      Object.entries(st.drops).forEach(([id,dr]) => {
+        if(dr.day === k){ pend = pend.filter(x => x !== id); if(dr.rep) pend.push(dr.rep); }
+      });
+      if(k < N){ const c = st.choice[k]; if(c && c !== "skip") pend = pend.filter(x => x !== c); }
+    }
+    return pend;
+  }
+  function usedBackups(){ return new Set(Object.values(st.drops).map(d => d.rep).filter(Boolean)); }
+  function nextBackup(){ const u = usedBackups(); return BACKUPS.find(b => !u.has(b)) || null; }
+
+  function meta(id){
+    const f = FILMS[id]; const p = [];
+    if(f.note) p.push(f.note);
+    if(f.y) p.push(f.y);
+    if(f.c) p.push("мультфильм"); else if(!f.bk) p.push("фильм");
+    if(f.m) p.push((f.approx ? "≈ " : "") + f.m + " мин");
+    else if(!f.bk) p.push("время уточнить");
+    return p.join(" · ");
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* ---------- board ---------- */
+  const grid = document.getElementById("grid");
+  function renderGrid(){
+    const t = todayNum();
+    grid.innerHTML = "";
+    ORDER.forEach((d,i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const open = unlocked(d) && st.opened[d];
+      const cls = ["door"];
+      if(d === LAST) cls.push("finale");
+      b.dataset.day = d;
+      if(!unlocked(d)) cls.push("locked");
+      if(open) cls.push("open");
+      if(t === d && !open) cls.push("today");
+      b.className = cls.join(" ");
+      const c = st.choice[d];
+      let inside;
+      if(c && c !== "skip"){
+        const f = FILMS[c];
+        inside = `<span class="lbl">Смотрели</span><span class="ttl">${esc(f.t)}</span><span class="star">★</span>`;
+      } else if(c === "skip"){
+        inside = `<span class="lbl">Перенесли</span><span class="ttl">на завтра</span>`;
+      } else {
+        inside = `<span class="lbl">${d}</span><span class="ttl">Что смотрим?</span>`;
+      }
+      b.innerHTML = `<span class="inside">${inside}</span>
+        <span class="front"><span class="lbl">${d === 31 ? "Новый год" : "Сюрприз"}</span><span class="num">${d}</span>
+        ${unlocked(d) ? "" : `<span class="lock">${WD_SHORT[wd(d)]}</span>`}</span>`;
+      b.setAttribute("aria-label", `${d} декабря` + (unlocked(d) ? "" : ", ещё закрыто"));
+      b.addEventListener("click", () => onDoor(d, b));
+      grid.appendChild(b);
+    });
+  }
+
+  function onDoor(d, el){
+    if(!unlocked(d)){
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      const left = Math.ceil((new Date(YEAR,11,d) - now()) / 864e5);
+      toast(`Окошко откроется ${d} декабря` + (left > 0 ? ` — через ${left} ${plural(left,["день","дня","дней"])}` : ""));
+      return;
+    }
+    if(!st.opened[d]){
+      st.opened[d] = 1; save();
+      el.classList.remove("today"); el.classList.add("open");
+      setTimeout(() => openDay(d), 650);
+    } else openDay(d);
+  }
+
+  /* ---------- modal ---------- */
+  const dlg = document.getElementById("dlg");
+  const mBody = document.getElementById("mBody");
+  let curDay = null;
+  function openDay(d){
+    curDay = d;
+    const [p, name] = PART(d);
+    document.getElementById("mTitle").textContent = `${d} декабря`;
+    document.getElementById("mPart").textContent = `${WD_FULL[wd(d)]} · ${name}`;
+    renderDay();
+    if(!dlg.open) dlg.showModal();
+  }
+  function renderDay(){
+    const d = curDay, opts = options(d), c = st.choice[d];
+    let html = "";
+    if(c && c !== "skip") html += `<p class="m-hint">Смотрели этим вечером ★</p>`;
+    else if(c === "skip") html += `<p class="m-hint">Вечер был занят — все варианты переехали на следующий день.</p>`;
+    else html += `<p class="m-hint">${opts.length > 1 ? "Выбираем один из вариантов. Второй переедет на завтра." : "Сегодня один вариант."}${isWeekday(d) ? " Будний вечер — можно взять что покороче." : ""}</p>`;
+
+    opts.forEach(id => {
+      const f = FILMS[id];
+      const src = SOURCE[id];
+      let badge = f.bk ? `<span class="badge b-backup">запасной</span>`
+               : src === d ? `<span class="badge b-new">новый</span>`
+               : `<span class="badge b-carry">с ${src} дек</span>`;
+      if(f.m && f.m < 70) badge += `<span class="badge b-short">коротко</span>`;
+      badge = `<span class="badges">${badge}</span>`;
+      const chosen = c === id;
+      let actions = "";
+      if(!c){
+        actions = `<button class="btn btn-pick" data-pick="${id}">Смотрим это</button>`;
+        if(src !== d) actions += `<button class="btn btn-ghost" data-drop="${id}">Не хочется${nextBackup() ? " → запасной" : ""}</button>`;
+      }
+      html += `<div class="opt ${chosen ? "chosen" : (c ? "dim" : "")}">
+        <div class="opt-top"><div><div class="opt-title">${chosen ? "★ " : ""}${esc(f.t)}</div><div class="opt-meta">${esc(meta(id))}</div></div><div>${badge}</div></div>
+        ${actions ? `<div class="opt-actions">${actions}</div>` : ""}</div>`;
+    });
+    if(!opts.length) html += `<div class="opt dim"><div class="opt-title">Все фильмы уже посмотрены 🎉</div></div>`;
+
+    html += `<div class="m-foot">`;
+    if(c) html += `<span class="done-note">${c === "skip" ? "Перенесено" : "Отмечено"}</span><button class="btn btn-ghost" data-undo="1">Передумали</button>`;
+    else html += `<button class="btn btn-ghost" data-skip="1">Вечер занят — перенести</button>`;
+    html += `</div>`;
+    mBody.innerHTML = html;
+  }
+  mBody.addEventListener("click", e => {
+    const t = e.target.closest("button"); if(!t) return;
+    const d = curDay;
+    if(t.dataset.pick){ st.choice[d] = t.dataset.pick; toast("Приятного просмотра! 🍿"); }
+    else if(t.dataset.drop){ st.drops[t.dataset.drop] = {day:d, rep:nextBackup()}; }
+    else if(t.dataset.skip){ st.choice[d] = "skip"; }
+    else if(t.dataset.undo){ delete st.choice[d]; }
+    save(); renderDay(); renderAll();
+  });
+  document.getElementById("mClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+
+  /* ---------- header, backups ---------- */
+  function renderStatus(){
+    const n = now(), start = new Date(YEAR,11,FIRST);
+    let t = todayNum();
+    if(PREVIEW) t = DAYS.find(d => !st.choice[d]) || LAST;
+    const hero = document.getElementById("hero");
+    let h;
+    if(!t && n < start){
+      const left = Math.ceil((start - n) / 864e5);
+      h = `<div class="h-lbl">Скоро</div><div class="h-num">${left}</div>
+           <div class="h-cap">${plural(left,["день","дня","дней"])} до первого окошка</div>
+           <button class="cta" type="button" data-scroll="1">Посмотреть окошки</button>`;
+    } else if(!t){
+      h = `<div class="h-lbl">С Новым годом!</div><div class="h-cap">киноадвент закончился</div>`;
+    } else {
+      const c = st.choice[t];
+      const lbl = c && c !== "skip" ? "Сегодня смотрим" : c === "skip" ? "Сегодня перенесли" : (PREVIEW ? "Следующее окошко" : "Сегодня");
+      h = `<div class="h-lbl">${lbl}</div><div class="h-num">${t}</div>
+           <div class="h-cap">декабря · ${WD_FULL[wd(t)]}</div>
+           ${c && c !== "skip" ? `<div class="h-film">${esc(FILMS[c].t)}</div>` : ""}
+           <button class="cta" type="button" data-open="${t}">${st.opened[t] ? "Открыть" : "Открыть окошко"}</button>`;
+    }
+    hero.innerHTML = h;
+    const watched = Object.values(st.choice).filter(v => v && v !== "skip").length;
+    document.getElementById("bar").style.width = Math.min(100, watched / DAYS.length * 100) + "%";
+    document.getElementById("progressLabel").textContent = `${watched} из ${DAYS.length}`;
+  }
+  document.getElementById("hero").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.scroll) document.getElementById("cal").scrollIntoView();
+    if(b.dataset.open){
+      const d = +b.dataset.open, el = grid.querySelector(`[data-day="${d}"]`);
+      if(!st.opened[d]){ st.opened[d] = 1; save(); el.classList.remove("today"); el.classList.add("open"); renderStatus(); }
+      openDay(d);
+    }
+  });
+  function renderBackups(){
+    const u = usedBackups();
+    document.getElementById("backups").innerHTML = BACKUPS.map(id =>
+      `<div class="bk ${u.has(id) ? "used" : ""}"><b>${esc(FILMS[id].t)}</b><span>${esc(FILMS[id].note)}</span></div>`).join("");
+  }
+  function renderAll(){ renderGrid(); renderStatus(); renderBackups(); }
+
+  document.getElementById("reset").addEventListener("click", () => {
+    if(confirm("Сбросить все отметки и закрыть окошки?")){ st = {choice:{}, drops:{}, opened:{}}; save(); renderAll(); }
+  });
+
+  function plural(n, f){ const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? f[0] : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? f[1] : f[2]; }
+  let tt;
+  function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
+
+  /* ---------- gold sparkles, like on the postcards ---------- */
+  (function(){
+    const cv = document.getElementById("sparkle"), ctx = cv.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W, H, dpr, dots = [];
+    function size(){
+      dpr = devicePixelRatio || 1; W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+      cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
+      const N = Math.min(70, Math.round(innerWidth / 14));
+      dots = Array.from({length:N}, () => ({x:Math.random()*W, y:Math.random()*H, r:(Math.random()*1.6+.5)*dpr,
+        star:Math.random() < .3, p:Math.random()*Math.PI*2, s:Math.random()*.015+.005, v:(Math.random()*.15+.05)*dpr}));
+    }
+    function star(x, y, r){
+      ctx.beginPath();
+      for(let i = 0; i < 10; i++){ const a = Math.PI/5*i - Math.PI/2, rr = i % 2 ? r*.45 : r*2.6; ctx.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); }
+      ctx.closePath(); ctx.fill();
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      for(const d of dots){
+        if(!still){ d.p += d.s; d.y += d.v; if(d.y > H + 10){ d.y = -10; d.x = Math.random()*W; } }
+        ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(d.p));
+        ctx.fillStyle = d.star ? "#f5d68c" : "#fff3cf";
+        if(d.star) star(d.x, d.y, d.r); else { ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2); ctx.fill(); }
+      }
+      if(!still) requestAnimationFrame(draw);
+    }
+    size(); addEventListener("resize", () => { size(); if(still) draw(); }); draw();
+  })();
+
+  renderAll();
+  // refresh at midnight so the new door unlocks without reload
+  setInterval(renderStatus, 60000);
+  let lastDay = now().getDate();
+  setInterval(() => { if(now().getDate() !== lastDay){ lastDay = now().getDate(); renderAll(); } }, 60000);
+})();
+</script>
+</body>
+</html>
