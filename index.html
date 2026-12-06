@@ -269,38 +269,37 @@
     frozen2:{t:"Холодное сердце 2",y:2019,c:1,m:103},
     mickey99:{t:"Микки: Однажды под Рождество",y:1999,c:1,m:66},
     miami:{t:"Замёрзшая из Майами",y:2009,m:97},
-    charlie:{t:"Чарли и шоколадная фабрика",y:2005,m:115},
     sleeping:{t:"Пока ты спал",y:1995,m:103},
+    charlie:{t:"Чарли и шоколадная фабрика",y:2005,m:115},
     dickens:{t:"Необыкновенная история на Рождество",y:2017,m:104},
+    mickeyDuo:{t:"Микки спасает Рождество + Микки и очень много Рождеств",y:"2022 и 2024",c:1,m:68,approx:1},
     aroma:{t:"Неуловимый аромат любви",y:2021,m:104},
-    mickeySaves:{t:"Микки спасает Рождество",y:2022,c:1,m:23},
     forTwo:{t:"Рождество на двоих",y:2019,m:103},
-    alone:{t:"Абсолютно одинокий"},
+    alone:{t:"Абсолютно одинокий",y:2021,m:99},
     holiday:{t:"Отпуск по обмену",y:2006,m:136},
     love:{t:"Реальная любовь",y:2003,m:135},
     familyMan:{t:"Семьянин",y:2000,m:125},
     mickey04:{t:"Микки: И снова под Рождество",y:2004,c:1,m:68},
-    spirited:{t:"В духе Рождества",y:2022,m:127},
+    thatXmas:{t:"Тем Рождеством",y:2024,c:1,m:95},
     boy:{t:"Мальчик по имени Рождество",y:2021,m:106},
     klaus:{t:"Клаус",y:2019,c:1,m:96},
-    guardians:{t:"Хранители снов",y:2012,c:1,m:97},
+    polar:{t:"Полярный экспресс",y:2004,c:1,m:100},
+    spirited:{t:"В духе Рождества",y:2022,m:127},
     chron1:{t:"Рождественские хроники",y:2018,m:104},
     chron2:{t:"Рождественские хроники 2",y:2020,m:112},
-    mickeyMany:{t:"Микки и очень много Рождеств",y:2024,c:1,m:45,approx:1},
-    polar:{t:"Полярный экспресс",y:2004,c:1,m:100},
+    guardians:{t:"Хранители снов",y:2012,c:1,m:97},
     arthur:{t:"Секретная служба Санта-Клауса",y:2011,c:1,m:97},
     carol:{t:"Рождественская история Микки",y:1983,c:1,m:26},
-    bk1:{t:"A Dog's Perfect Christmas",note:"Netflix, семейный и тёплый",bk:1},
-    bk2:{t:"Guarding Stars",note:"Netflix, ромком с Лейтон Мистер и Джаредом Падалеки",bk:1},
-    bk3:{t:"All for Christmas",note:"Netflix, рождественский ромком",bk:1},
-    bk4:{t:"Clashing Through the Snow",note:"Prime Video, два книжных редактора-конкурента",bk:1}
+    bk1:{t:"Один дома 2: Затерянный в Нью-Йорке",note:"1992 · фильм · 120 мин",bk:1},
+    bk2:{t:"Подарок на Рождество",note:"1996 · фильм · 89 мин",bk:1},
+    bk3:{t:"Принц на Рождество",note:"2017 · фильм · 92 мин",bk:1}
   };
-  const BACKUPS = ["bk1","bk2","bk3","bk4"];
+  const BACKUPS = ["bk1","bk2","bk3"];
   const SCHEDULE = {
-    7:["frozen","home"],8:["frozen2"],9:["mickey99"],10:["miami"],11:["charlie"],12:["sleeping"],13:["dickens"],
-    14:["aroma"],15:["mickeySaves"],16:["forTwo"],17:["alone"],18:["holiday"],19:["love"],20:["familyMan"],
-    21:["mickey04"],22:["spirited"],23:["boy"],
-    24:["klaus"],25:["guardians"],26:["chron1"],27:["chron2"],28:["mickeyMany"],29:["polar"],30:["arthur"],31:["carol"]
+    7:["frozen","home"],8:["frozen2"],9:["mickey99"],10:["miami"],11:["sleeping"],12:["charlie"],13:["dickens"],
+    14:["mickeyDuo"],15:["aroma"],16:["forTwo"],17:["alone"],18:["holiday"],19:["love"],20:["familyMan"],
+    21:["mickey04"],22:["thatXmas"],23:["boy"],
+    24:["klaus"],25:["polar"],26:["spirited"],27:["chron1"],28:["chron2"],29:["guardians"],30:["arthur"],31:["carol"]
   };
   const DAYS = Object.keys(SCHEDULE).map(Number);
   const FIRST = 7, LAST = 31;
