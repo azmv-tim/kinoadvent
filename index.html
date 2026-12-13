@@ -154,6 +154,18 @@
   .m-foot{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center;padding-top:4px}
   .m-foot .btn-ghost{color:var(--gold);border-color:rgba(245,214,140,.6)}
   .done-note{color:var(--gold);font-size:17px}
+  .rep{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid #e2c9b8}
+  .rep-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a4a45;margin:6px 2px 2px}
+  .rep-i{display:block;width:100%;text-align:left;border:1px solid #e2c9b8;border-radius:12px;background:#fff8f0;padding:10px 12px;cursor:pointer;color:var(--red-ink);font:inherit}
+  .rep-i b{display:block;font-weight:400;font-size:17px;line-height:1.2}
+  .rep-i span{font-size:13px;color:#8a4a45}
+  .rep .linkbtn{color:#8a4a45}
+  .more{background:var(--paper);color:var(--red-ink);border-radius:14px;padding:4px 16px 12px;margin-bottom:12px}
+  .more summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-size:18px;list-style:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"+";margin-left:auto;color:#8a4a45;font-size:22px}
+  .more[open] summary::after{content:"−"}
+  .more .rep-i{margin-bottom:6px}
   .toast{position:fixed;left:50%;bottom:calc(20px + var(--safe-b));transform:translate(-50%,40px);opacity:0;background:var(--red-dark);
          border:1px solid var(--gold);padding:12px 20px;border-radius:999px;z-index:20;transition:.3s;font-size:16px;
          width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
@@ -217,7 +229,7 @@
   <div class="progress"><span class="bar"><i id="bar"></i></span><span id="progressLabel"></span></div>
 
   <h2 class="section-title" id="cal">Все окошки</h2>
-  <span class="caps" id="calCaps">по одному на вечер</span>
+  <span class="caps" id="calCaps">по окошку на вечер</span>
   <div class="grid" id="grid"></div>
 
   <div class="info">
@@ -225,9 +237,10 @@
       <summary><span class="t">Как это работает</span><span class="chev">+</span></summary>
       <div class="inner">
         <ul class="rules">
-          <li>Окошко открывается в свой день. Каждый вечер выбираем из двух вариантов.</li>
-          <li>Фильм, который не выбрали, переходит на завтра и встречается с новым вариантом дня. Если он больше не хочется — меняем на запасной.</li>
-          <li>Вечер занят — ничего не пропадает: оба варианта ждут следующего вечера.</li>
+          <li>Окошко открывается в свой день. Отмечаем всё, что посмотрели за вечер, — хоть один фильм, хоть три.</li>
+          <li>Что не посмотрели, переходит на завтра. Видели недавно — жмём «Недавно смотрели → заменить» и выбираем любой запасной.</li>
+          <li>Посмотрели фильм из будущего окошка или из запасных — отмечаем в «Посмотрели что-то ещё?», и он не повторится.</li>
+          <li>Вечер занят — ничего не пропадает: все варианты ждут следующего вечера.</li>
           <li>В будни, если нет сил на длинный фильм, берём что покороче — время указано у каждого фильма.</li>
           <li>Отметки хранятся в этом браузере. Открывайте календарь с одного устройства, чтобы всё совпадало.</li>
         </ul>
@@ -290,11 +303,33 @@
     guardians:{t:"Хранители снов",y:2012,c:1,m:97},
     arthur:{t:"Секретная служба Санта-Клауса",y:2011,c:1,m:97},
     carol:{t:"Рождественская история Микки (1983)",note:"классика: Скрудж и призраки",c:1,m:26},
-    bk1:{t:"Один дома 2: Затерянный в Нью-Йорке",note:"1992 · фильм · 120 мин",bk:1},
-    bk2:{t:"Подарок на Рождество",note:"1996 · фильм · 89 мин",bk:1},
-    bk3:{t:"Принц на Рождество",note:"2017 · фильм · 92 мин",bk:1}
+    // backups: films first, then cartoons
+    bk1:{t:"Один дома 2: Затерянный в Нью-Йорке",y:1992,m:120,bk:1},
+    bk2:{t:"Санта Клаус",y:1994,m:97,bk:1},
+    bk3:{t:"Чудо на 34-й улице",y:1994,m:114,bk:1},
+    bk4:{t:"Подарок на Рождество",y:1996,m:89,bk:1},
+    bk5:{t:"Неспящие в Сиэтле",y:1993,m:105,bk:1},
+    bk6:{t:"Вам письмо",y:1998,m:119,bk:1},
+    bk7:{t:"Интуиция",y:2001,m:90,bk:1},
+    bk8:{t:"Рождество с неудачниками",y:2004,m:99,bk:1},
+    bk9:{t:"Привет семье!",y:2005,m:103,bk:1},
+    bk10:{t:"Хроники Нарнии: Лев, колдунья и волшебный шкаф",y:2005,m:143,bk:1},
+    bk11:{t:"Четыре Рождества",y:2008,m:88,bk:1},
+    bk12:{t:"Паддингтон",y:2014,m:95,bk:1},
+    bk13:{t:"Паддингтон 2",y:2017,m:103,bk:1},
+    bk14:{t:"Принц на Рождество",y:2017,m:92,bk:1},
+    bk15:{t:"Праздничный календарь",y:2018,m:95,bk:1},
+    bk16:{t:"На месте принцессы",y:2018,m:101,bk:1},
+    bk17:{t:"Щелкунчик и четыре королевства",y:2018,m:99,bk:1},
+    bk18:{t:"Рыцарь перед Рождеством",y:2019,m:92,bk:1},
+    bk19:{t:"Рождественская история",y:2009,c:1,m:96,bk:1},
+    bk20:{t:"Олаф и холодное приключение",y:2017,c:1,m:21,bk:1},
+    bk21:{t:"Шрэк мороз, зелёный нос",y:2007,c:1,m:22,bk:1},
+    bk22:{t:"Рождественский Мадагаскар",y:2009,c:1,m:22,bk:1},
+    bk23:{t:"Кунг-фу Панда: Праздничный выпуск",y:2010,c:1,m:22,bk:1},
+    bk24:{t:"Ледниковый период: Гигантское Рождество",y:2011,c:1,m:26,bk:1}
   };
-  const BACKUPS = ["bk1","bk2","bk3"];
+  const BACKUPS = Object.keys(FILMS).filter(id => FILMS[id].bk);
   const SCHEDULE = {
     7:["frozen","home"],8:["frozen2"],9:["mickey99"],10:["miami"],11:["sleeping"],12:["charlie"],13:["dickens"],
     14:["mickeyDuo"],15:["aroma"],16:["forTwo"],17:["alone"],18:["holiday"],19:["love"],20:["familyMan"],
@@ -316,7 +351,15 @@
   const KEY = "kinoadvent-" + YEAR;
   let st = load();
   function load(){
-    try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.choice) return s; }catch(e){}
+    try{
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if(s && s.choice){
+        // older saves kept one film per day as a string
+        Object.keys(s.choice).forEach(d => { const v = s.choice[d]; if(v && v !== "skip" && !Array.isArray(v)) s.choice[d] = [v]; });
+        s.drops = s.drops || {}; s.opened = s.opened || {};
+        return s;
+      }
+    }catch(e){}
     return {choice:{}, drops:{}, opened:{}};
   }
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
@@ -329,7 +372,11 @@
     const d = n.getDate(); return (d >= FIRST && d <= LAST) ? d : null;
   }
 
-  // what is on the table for day N (before N's own choice)
+  const watchedOn = d => Array.isArray(st.choice[d]) ? st.choice[d] : [];
+  function watchedBefore(N){ const w = new Set(); for(let k = FIRST; k < N; k++) watchedOn(k).forEach(id => w.add(id)); return w; }
+  function allWatched(){ const w = new Set(); DAYS.forEach(k => watchedOn(k).forEach(id => w.add(id))); return w; }
+
+  // what is on the table for day N: scheduled so far + chosen replacements, minus dropped and already watched
   function options(N){
     let pend = [];
     for(let k = FIRST; k <= N; k++){
@@ -337,18 +384,30 @@
       Object.entries(st.drops).forEach(([id,dr]) => {
         if(dr.day === k){ pend = pend.filter(x => x !== id); if(dr.rep) pend.push(dr.rep); }
       });
-      if(k < N){ const c = st.choice[k]; if(c && c !== "skip") pend = pend.filter(x => x !== c); }
     }
+    const seen = watchedBefore(N);
+    pend = pend.filter(id => !seen.has(id));
+    watchedOn(N).forEach(id => { if(!pend.includes(id)) pend.push(id); });   // extras watched tonight
     return pend;
   }
-  function usedBackups(){ return new Set(Object.values(st.drops).map(d => d.rep).filter(Boolean)); }
-  function nextBackup(){ const u = usedBackups(); return BACKUPS.find(b => !u.has(b)) || null; }
+  function usedBackups(){
+    const u = allWatched();
+    Object.values(st.drops).forEach(d => { if(d.rep) u.add(d.rep); });
+    return new Set([...u].filter(id => FILMS[id] && FILMS[id].bk));
+  }
+  const freeBackups = () => { const u = usedBackups(); return BACKUPS.filter(b => !u.has(b)); };
+  // later calendar films not yet watched or dropped (someone may watch ahead)
+  function laterFilms(N){
+    const w = allWatched(), out = [];
+    for(let k = N + 1; k <= LAST; k++) SCHEDULE[k].forEach(id => { if(!w.has(id) && !st.drops[id]) out.push(id); });
+    return out;
+  }
 
   function meta(id){
     const f = FILMS[id]; const p = [];
     if(f.note) p.push(f.note);
     if(f.y) p.push(f.y);
-    if(f.c) p.push("мультфильм"); else if(!f.bk) p.push("фильм");
+    p.push(f.c ? "мультфильм" : "фильм");
     if(f.m) p.push((f.approx ? "≈ " : "") + f.m + " мин");
     else if(!f.bk) p.push("время уточнить");
     return p.join(" · ");
@@ -371,11 +430,10 @@
       if(open) cls.push("open");
       if(t === d && !open) cls.push("today");
       b.className = cls.join(" ");
-      const c = st.choice[d];
+      const c = st.choice[d], w = watchedOn(d);
       let inside;
-      if(c && c !== "skip"){
-        const f = FILMS[c];
-        inside = `<span class="lbl">Смотрели</span><span class="ttl">${esc(f.t)}</span><span class="star">★</span>`;
+      if(w.length){
+        inside = `<span class="lbl">Смотрели</span><span class="ttl">${esc(FILMS[w[0]].t)}</span><span class="star">★${w.length > 1 ? " +" + (w.length - 1) : ""}</span>`;
       } else if(c === "skip"){
         inside = `<span class="lbl">Перенесли</span><span class="ttl">на завтра</span>`;
       } else {
@@ -409,53 +467,79 @@
   const mBody = document.getElementById("mBody");
   let curDay = null;
   function openDay(d){
-    curDay = d;
+    curDay = d; dropping = null;
     const [p, name] = PART(d);
     document.getElementById("mTitle").textContent = `${d} декабря`;
     document.getElementById("mPart").textContent = `${WD_FULL[wd(d)]} · ${name}`;
     renderDay();
     if(!dlg.open) dlg.showModal();
   }
+  let dropping = null;   // film whose replacement list is open
+  function optCard(id, d, c, w){
+    const f = FILMS[id], src = SOURCE[id], chosen = w.includes(id);
+    let badge = f.bk ? `<span class="badge b-backup">запасной</span>`
+             : src === d ? `<span class="badge b-new">новый</span>`
+             : src > d ? `<span class="badge b-carry">из ${src} дек</span>`
+             : `<span class="badge b-carry">с ${src} дек</span>`;
+    if(f.m && f.m < 70) badge += `<span class="badge b-short">коротко</span>`;
+    badge = `<span class="badges">${badge}</span>`;
+    let actions = "";
+    if(chosen) actions = `<button class="btn btn-ghost" data-unpick="${id}">Не смотрели — убрать отметку</button>`;
+    else if(c !== "skip"){
+      actions = `<button class="btn btn-pick" data-pick="${id}">${w.length ? "Посмотрели и это" : "Смотрим это"}</button>`;
+      if(dropping === id){
+        const free = freeBackups();
+        actions += `<div class="rep"><div class="rep-h">Чем заменить?</div>` +
+          free.map(b => `<button class="rep-i" data-rep="${b}"><b>${esc(FILMS[b].t)}</b><span>${esc(meta(b))}</span></button>`).join("") +
+          `<button class="btn btn-ghost" data-rep="">Без замены — просто убрать</button>
+           <button class="linkbtn" data-cancel="1">Отмена</button></div>`;
+      } else actions += `<button class="btn btn-ghost" data-drop="${id}">Недавно смотрели → заменить</button>`;
+    }
+    return `<div class="opt ${chosen ? "chosen" : (c === "skip" ? "dim" : "")}">
+      <div class="opt-top"><div><div class="opt-title">${chosen ? "★ " : ""}${esc(f.t)}</div><div class="opt-meta">${esc(meta(id))}</div></div><div>${badge}</div></div>
+      ${actions ? `<div class="opt-actions">${actions}</div>` : ""}</div>`;
+  }
   function renderDay(){
-    const d = curDay, opts = options(d), c = st.choice[d];
+    const d = curDay, opts = options(d), c = st.choice[d], w = watchedOn(d);
     let html = "";
-    if(c && c !== "skip") html += `<p class="m-hint">Смотрели этим вечером ★</p>`;
+    if(w.length) html += `<p class="m-hint">Смотрели этим вечером ★ Посмотрели больше — отметьте и другие.</p>`;
     else if(c === "skip") html += `<p class="m-hint">Вечер был занят — все варианты переехали на следующий день.</p>`;
-    else html += `<p class="m-hint">${opts.length > 1 ? "Выбираем один из вариантов. Второй переедет на завтра." : "Сегодня один вариант."}${isWeekday(d) ? " Будний вечер — можно взять что покороче." : ""}</p>`;
+    else html += `<p class="m-hint">${opts.length > 1 ? "Отмечаем всё, что посмотрели, — можно несколько. Остальное переедет на завтра." : "Сегодня один вариант."}${isWeekday(d) ? " Будний вечер — можно взять что покороче." : ""}</p>`;
 
-    opts.forEach(id => {
-      const f = FILMS[id];
-      const src = SOURCE[id];
-      let badge = f.bk ? `<span class="badge b-backup">запасной</span>`
-               : src === d ? `<span class="badge b-new">новый</span>`
-               : `<span class="badge b-carry">с ${src} дек</span>`;
-      if(f.m && f.m < 70) badge += `<span class="badge b-short">коротко</span>`;
-      badge = `<span class="badges">${badge}</span>`;
-      const chosen = c === id;
-      let actions = "";
-      if(!c){
-        actions = `<button class="btn btn-pick" data-pick="${id}">Смотрим это</button>`;
-        if(src !== d) actions += `<button class="btn btn-ghost" data-drop="${id}">Не хочется${nextBackup() ? " → запасной" : ""}</button>`;
-      }
-      html += `<div class="opt ${chosen ? "chosen" : (c ? "dim" : "")}">
-        <div class="opt-top"><div><div class="opt-title">${chosen ? "★ " : ""}${esc(f.t)}</div><div class="opt-meta">${esc(meta(id))}</div></div><div>${badge}</div></div>
-        ${actions ? `<div class="opt-actions">${actions}</div>` : ""}</div>`;
-    });
-    if(!opts.length) html += `<div class="opt dim"><div class="opt-title">Все фильмы уже посмотрены 🎉</div></div>`;
+    opts.forEach(id => html += optCard(id, d, c, w));
+    if(!opts.length) html += `<div class="opt dim"><div class="opt-title">На сегодня всё уже посмотрено 🎉</div><div class="opt-meta">Можно взять что-то из запасных ниже.</div></div>`;
+
+    if(c !== "skip"){
+      const later = laterFilms(d), free = freeBackups();
+      const item = id => `<button class="rep-i" data-pick="${id}"><b>${esc(FILMS[id].t)}</b><span>${esc(meta(id))}${FILMS[id].bk ? "" : ` · из ${SOURCE[id]} дек`}</span></button>`;
+      html += `<details class="more"><summary>Посмотрели что-то ещё?</summary>
+        ${later.length ? `<div class="rep-h">Из следующих окошек</div>${later.map(item).join("")}` : ""}
+        ${free.length ? `<div class="rep-h">Из запасных</div>${free.map(item).join("")}` : ""}
+      </details>`;
+    }
 
     html += `<div class="m-foot">`;
-    if(c) html += `<span class="done-note">${c === "skip" ? "Перенесено" : "Отмечено"}</span><button class="btn btn-ghost" data-undo="1">Передумали</button>`;
+    if(c === "skip") html += `<span class="done-note">Перенесено</span><button class="btn btn-ghost" data-undo="1">Передумали</button>`;
+    else if(w.length) html += `<span class="done-note">Отмечено: ${w.length} ${plural(w.length,["фильм","фильма","фильмов"])}</span>`;
     else html += `<button class="btn btn-ghost" data-skip="1">Вечер занят — перенести</button>`;
     html += `</div>`;
     mBody.innerHTML = html;
   }
   mBody.addEventListener("click", e => {
     const t = e.target.closest("button"); if(!t) return;
-    const d = curDay;
-    if(t.dataset.pick){ st.choice[d] = t.dataset.pick; toast("Приятного просмотра! 🍿"); }
-    else if(t.dataset.drop){ st.drops[t.dataset.drop] = {day:d, rep:nextBackup()}; }
-    else if(t.dataset.skip){ st.choice[d] = "skip"; }
-    else if(t.dataset.undo){ delete st.choice[d]; }
+    const d = curDay, ds = t.dataset;
+    if(ds.pick){ st.choice[d] = [...watchedOn(d).filter(x => x !== ds.pick), ds.pick]; dropping = null; toast("Приятного просмотра! 🍿"); }
+    else if(ds.unpick){ const w = watchedOn(d).filter(x => x !== ds.unpick); if(w.length) st.choice[d] = w; else delete st.choice[d]; }
+    else if(ds.drop){ dropping = ds.drop; renderDay(); return; }
+    else if(ds.cancel){ dropping = null; renderDay(); return; }
+    else if(ds.rep !== undefined && dropping){
+      st.drops[dropping] = {day:d, rep:ds.rep || null};
+      toast(ds.rep ? `Заменили на «${FILMS[ds.rep].t}»` : "Убрали из списка");
+      dropping = null;
+    }
+    else if(ds.skip){ st.choice[d] = "skip"; }
+    else if(ds.undo){ delete st.choice[d]; }
+    else return;
     save(); renderDay(); renderAll();
   });
   document.getElementById("mClose").addEventListener("click", () => dlg.close());
@@ -476,17 +560,17 @@
     } else if(!t){
       h = `<div class="h-lbl">С Новым годом!</div><div class="h-cap">киноадвент закончился</div>`;
     } else {
-      const c = st.choice[t];
-      const lbl = c && c !== "skip" ? "Сегодня смотрим" : c === "skip" ? "Сегодня перенесли" : (PREVIEW ? "Следующее окошко" : "Сегодня");
+      const c = st.choice[t], w = watchedOn(t);
+      const lbl = w.length ? "Сегодня смотрим" : c === "skip" ? "Сегодня перенесли" : (PREVIEW ? "Следующее окошко" : "Сегодня");
       h = `<div class="h-lbl">${lbl}</div><div class="h-num">${t}</div>
            <div class="h-cap">декабря · ${WD_FULL[wd(t)]}</div>
-           ${c && c !== "skip" ? `<div class="h-film">${esc(FILMS[c].t)}</div>` : ""}
+           ${w.length ? `<div class="h-film">${w.map(id => esc(FILMS[id].t)).join("<br>")}</div>` : ""}
            <button class="cta" type="button" data-open="${t}">${st.opened[t] ? "Открыть" : "Открыть окошко"}</button>`;
     }
     hero.innerHTML = h;
-    const watched = Object.values(st.choice).filter(v => v && v !== "skip").length;
-    document.getElementById("bar").style.width = Math.min(100, watched / DAYS.length * 100) + "%";
-    document.getElementById("progressLabel").textContent = `${watched} из ${DAYS.length}`;
+    const evenings = DAYS.filter(d => watchedOn(d).length).length, films = allWatched().size;
+    document.getElementById("bar").style.width = Math.min(100, evenings / DAYS.length * 100) + "%";
+    document.getElementById("progressLabel").textContent = `${evenings} из ${DAYS.length}` + (films > evenings ? ` · ${films} ${plural(films,["фильм","фильма","фильмов"])}` : "");
   }
   document.getElementById("hero").addEventListener("click", e => {
     const b = e.target.closest("button"); if(!b) return;
@@ -500,7 +584,7 @@
   function renderBackups(){
     const u = usedBackups();
     document.getElementById("backups").innerHTML = BACKUPS.map(id =>
-      `<div class="bk ${u.has(id) ? "used" : ""}"><b>${esc(FILMS[id].t)}</b><span>${esc(FILMS[id].note)}</span></div>`).join("");
+      `<div class="bk ${u.has(id) ? "used" : ""}"><b>${esc(FILMS[id].t)}</b><span>${esc(meta(id))}</span></div>`).join("");
   }
   function renderAll(){ renderGrid(); renderStatus(); renderBackups(); }
 
